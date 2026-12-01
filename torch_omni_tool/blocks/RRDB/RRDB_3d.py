@@ -11,6 +11,12 @@ import torch.nn as nn
 class ResidualDenseBlock_5C_3d(nn.Module):
     """
     3d residual dense block with 5 convolutions and dense connections
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.RRDB import ResidualDenseBlock_5C_3d
+        >>> block = ResidualDenseBlock_5C_3d(16, growth_channels=8)
+        >>> block(torch.randn(1, 16, 8, 16, 16)).shape
+        torch.Size([1, 16, 8, 16, 16])
     """
 
     def __init__(
@@ -68,6 +74,12 @@ class ResidualDenseBlock_5C_3d(nn.Module):
 class RRDB3d(nn.Module):
     """
     3d Residual in Residual Dense Block
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.RRDB import RRDB3d
+        >>> block = RRDB3d(16, growth_channels=8)
+        >>> block(torch.randn(1, 16, 8, 16, 16)).shape
+        torch.Size([1, 16, 8, 16, 16])
     """
 
     def __init__(

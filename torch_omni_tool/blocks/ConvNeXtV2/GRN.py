@@ -125,6 +125,12 @@ class _GRN(nn.Module):
 class GRN1d(_GRN):
     """
     GRN for [B, C, L] (chan_first) or [B, L, C] (chan_last) inputs
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.ConvNeXtV2 import GRN1d
+        >>> grn = GRN1d(64)
+        >>> grn(torch.randn(2, 64, 100)).shape
+        torch.Size([2, 64, 100])
     """
 
     _spatial_dims = 1
@@ -133,6 +139,15 @@ class GRN1d(_GRN):
 class GRN2d(_GRN):
     """
     GRN for [B, C, H, W] (chan_first) or [B, H, W, C] (chan_last) inputs
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.ConvNeXtV2 import GRN2d
+        >>> grn = GRN2d(64)
+        >>> grn(torch.randn(2, 64, 56, 56)).shape
+        torch.Size([2, 64, 56, 56])
+        >>> grn = GRN2d(64, data_format="chan_last")
+        >>> grn(torch.randn(2, 56, 56, 64)).shape
+        torch.Size([2, 56, 56, 64])
     """
 
     _spatial_dims = 2
@@ -141,6 +156,12 @@ class GRN2d(_GRN):
 class GRN3d(_GRN):
     """
     GRN for [B, C, D, H, W] (chan_first) or [B, D, H, W, C] (chan_last) inputs
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.ConvNeXtV2 import GRN3d
+        >>> grn = GRN3d(32)
+        >>> grn(torch.randn(2, 32, 8, 16, 16)).shape
+        torch.Size([2, 32, 8, 16, 16])
     """
 
     _spatial_dims = 3

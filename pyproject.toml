@@ -40,6 +40,8 @@ docs = [
     # mkdocstrings[python] provides the API-reference handler.
     "zensical>=0.0.71",
     "mkdocstrings[python]>=0.26",
+    # formats the signatures on the API pages
+    "black",
 ]
 
 # Project links shown on PyPI

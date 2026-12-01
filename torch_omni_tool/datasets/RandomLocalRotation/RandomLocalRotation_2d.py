@@ -291,6 +291,16 @@ def random_local_rotation_2d(
     Returns:
         torch.Tensor | tuple[torch.Tensor, torch.Tensor]: Rotated image batch when label is None,
             otherwise the rotated image batch and label batch
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.datasets.RandomLocalRotation import random_local_rotation_2d
+        >>> images = torch.rand(4, 3, 64, 64)
+        >>> labels = torch.randint(0, 5, (4, 64, 64))
+        >>> images, labels = random_local_rotation_2d(images, labels, min_radius=16, p=0.5)
+        >>> images.shape, labels.shape
+        (torch.Size([4, 3, 64, 64]), torch.Size([4, 64, 64]))
+        >>> random_local_rotation_2d(images, max_rotations=3).shape
+        torch.Size([4, 3, 64, 64])
     """
     _validate_max_rotations(max_rotations)
     if in_tensor.ndim != 4:

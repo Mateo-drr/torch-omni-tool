@@ -17,7 +17,8 @@ black torch_omni_tool tests scripts
 pylint torch_omni_tool tests scripts --disable=all --enable=line-too-long
 mypy
 pytest
-zensical build    # when docs or docstrings changed
+python scripts/gen_api_docs.py   # when a public name, docstring summary or README changed
+zensical build                   # when docs or docstrings changed
 ```
 
 ## Formatting
@@ -56,8 +57,15 @@ def scale(x: torch.Tensor, factor: float = 1.0) -> torch.Tensor:
 - `Args:` lists every parameter except `self` / `cls`, in signature order, as
   `name (type): description` with the type written exactly as in the annotation.
 - `Returns:` is present when the function returns something, as `type: description`.
-- Docstrings with code examples (`::` or `>>>`) may keep the blank lines and indentation the
-  examples need.
+- Public classes end their docstring with an `Examples:` section of doctest lines (`>>>`),
+  importing from the public path; augmentations and other public functions should have one
+  too. `tests/test_docs.py` runs them and requires one on every exported class. The
+  `Examples:` section may keep blank lines; everything above it follows the rules.
+- Docstrings with literal code blocks (`::`) may keep the blank lines and indentation the
+  blocks need.
+- The first line of a class or function docstring is its summary in the API tables, so make it
+  a complete description. The docs keep a line break before each line that starts with a
+  capital letter or `(`, so start wrapped continuation lines in lowercase.
 
 The docs parser (griffe) normally needs a blank line before `Args:` / `Returns:`;
 [`scripts/griffe_compact.py`](scripts/griffe_compact.py) inserts it at docs build time. If you
@@ -125,6 +133,8 @@ Follow torch's names and order:
    the references table in the root `README.md`.
 5. Add tests in `tests/` (see below).
 6. Add an entry under `## [Unreleased]` in [`docs/changelog.md`](docs/changelog.md).
+7. Run `python scripts/gen_api_docs.py` to add the API pages and nav entries, then check them
+   with `zensical serve`. `docs/api/` is generated: edit the docstrings and READMEs instead.
 
 Verify citations against the paper and the repository: titles, arXiv IDs and file paths.
 
@@ -181,6 +191,8 @@ Writing tests:
 | `device` / `dtype` last, `in_channels` / `out_channels` / `num_features`, no abbreviations | `tests/test_conventions.py` |
 | Lowercase `1d` / `2d` / `3d` suffixes on classes and files | `tests/test_conventions.py` |
 | Docstring layout, `Args:` matching the signature and annotations, `Returns:` present | `tests/test_conventions.py` |
+| Docstring examples run, every exported class has one, `docs/api/` matches the package | `tests/test_docs.py` |
+| Docs build in strict mode (no dead links) | docs workflow |
 | Every block / augmentation folder has a README with a `## Source` section and links | `tests/test_conventions.py` |
 | Tests are plain functions (no `Test*` classes), helpers start with an underscore and have a docstring | `tests/test_conventions.py` |
 | Citations are correct, differences from the reference are documented, tests are meaningful | review |

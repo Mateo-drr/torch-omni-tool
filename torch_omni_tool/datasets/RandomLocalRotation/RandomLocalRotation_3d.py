@@ -73,6 +73,14 @@ def random_local_rotation_3d(
     Returns:
         torch.Tensor | tuple[torch.Tensor, torch.Tensor]: Rotated chunk when tlbl is None, otherwise
             the rotated chunk and rotated label mask
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.datasets.RandomLocalRotation import random_local_rotation_3d
+        >>> chunk = torch.rand(8, 1, 64, 64)
+        >>> label = torch.randint(0, 5, (64, 64))
+        >>> chunk, label = random_local_rotation_3d(chunk, label, min_radius=16, p=1.0)
+        >>> chunk.shape, label.shape
+        (torch.Size([8, 1, 64, 64]), torch.Size([64, 64]))
     """
     _validate_max_rotations(max_rotations)
     if in_tensor.ndim != 4:

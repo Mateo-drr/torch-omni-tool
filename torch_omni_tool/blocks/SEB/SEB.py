@@ -11,6 +11,12 @@ from torch import nn
 class SEBlock(nn.Module):
     """
     Squeeze and Excite block
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.SEB import SEBlock
+        >>> block = SEBlock(64)
+        >>> block(torch.randn(2, 64, 32, 32)).shape
+        torch.Size([2, 64, 32, 32])
     """
 
     def __init__(

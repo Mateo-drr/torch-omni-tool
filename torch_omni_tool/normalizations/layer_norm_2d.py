@@ -14,6 +14,15 @@ class LayerNorm2d(nn.Module):
     """
     LayerNorm over the channel dim of [b, c, h, w] or [b, h, w, c] inputs
     Source: convnext
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.normalizations import LayerNorm2d
+        >>> norm = LayerNorm2d(64)
+        >>> norm(torch.randn(2, 64, 32, 32)).shape
+        torch.Size([2, 64, 32, 32])
+        >>> norm = LayerNorm2d(64, data_format="chan_last")
+        >>> norm(torch.randn(2, 32, 32, 64)).shape
+        torch.Size([2, 32, 32, 64])
     """
 
     def __init__(

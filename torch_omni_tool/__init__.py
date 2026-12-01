@@ -6,7 +6,7 @@ The package is importable as one namespace, so the subpackages are reachable str
     import torch_omni_tool as omni
 
     out = omni.activations.Snake(64)(x)
-    block = omni.blocks.ConvNeXtV2.ConvNeXtBlock(dim=64)
+    block = omni.blocks.ConvNeXtV2.ConvNeXtBlock(num_features=64)
 
 Public names are exported by the folder that contains their file::
 

@@ -16,6 +16,12 @@ from torch_omni_tool.config import Config
 class CustomDataset(Dataset[dict[str, Any]]):
     """
     Dataset that returns samples under the data key
+    Examples:
+        >>> from torch_omni_tool.config import Config
+        >>> from torch_omni_tool.datasets import CustomDataset
+        >>> dataset = CustomDataset(Config())
+        >>> dataset[0]["data"].shape
+        torch.Size([8, 16])
     """
 
     def __init__(self, config: Config) -> None:

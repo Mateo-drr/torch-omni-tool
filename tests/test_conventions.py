@@ -266,9 +266,12 @@ def _docstring_problems(source: str, filename: str) -> list[str]:
             )
             continue
         inner = raw[1:-1]
-        text = "\n".join(inner)
-        if "::" in text or ">>>" in text:
-            continue  # code examples keep their layout
+        if "::" in "\n".join(inner):
+            continue  # literal code blocks keep their layout
+        # a doctest Examples section goes last and keeps its layout, the rest is checked
+        examples = [i for i, line in enumerate(inner) if line.strip() == "Examples:"]
+        if examples:
+            inner = inner[: examples[0]]
         if any(not line.strip() for line in inner):
             problems.append(f"{where}: blank line inside the docstring")
         sections = _parse_sections(inner, first.col_offset, where, problems)
@@ -436,6 +439,30 @@ def test_docstring_check_rejects_broken_docstrings(old: str, new: str, expected:
     assert broken != GOOD
     problems = _docstring_problems('"""\nModule\n"""\n' + broken, "bad.py")
     assert any(expected in p for p in problems), problems
+
+
+_EXAMPLES = """        int: Description of the result
+    Examples:
+        >>> f(1)
+        1
+
+        >>> f(2, scale=2.0)
+        2
+"""
+
+
+def test_docstring_check_accepts_an_examples_section() -> None:
+    with_examples = GOOD.replace("        int: Description of the result\n", _EXAMPLES)
+    assert with_examples != GOOD
+    assert _docstring_problems('"""\nModule\n"""\n' + with_examples, "good.py") == []
+
+
+def test_docstring_check_still_checks_args_with_examples() -> None:
+    # regression: a docstring with >>> examples used to skip every check
+    broken = GOOD.replace("        int: Description of the result\n", _EXAMPLES)
+    broken = broken.replace("x (int): Description", "x (float): Description")
+    problems = _docstring_problems('"""\nModule\n"""\n' + broken, "bad.py")
+    assert any("Args documents" in p for p in problems), problems
 
 
 def test_docstring_check_requires_docstrings() -> None:

@@ -12,13 +12,67 @@ nav:
   - Architecture: architecture.md
   - Changelog: changelog.md
   - API Reference:
+      # BEGIN generated API nav, run scripts/gen_api_docs.py
       - Overview: api/index.md
-      - torch_omni_tool: api/torch_omni_tool.md
-      - torch_omni_tool.utils: api/torch_omni_tool.utils.md
-      - torch_omni_tool.datasets: api/torch_omni_tool.datasets.md
-      - torch_omni_tool.normalizations: api/torch_omni_tool.normalizations.md
-      - torch_omni_tool.blocks: api/torch_omni_tool.blocks.md
-      - torch_omni_tool.activations: api/torch_omni_tool.activations.md
+      - activations:
+          - api/activations/index.md
+          - Snake: api/activations/Snake.md
+      - blocks:
+          - api/blocks/index.md
+          - ConvNeXtV2:
+              - api/blocks/ConvNeXtV2/index.md
+              - ConvNeXtBlock: api/blocks/ConvNeXtV2/ConvNeXtBlock.md
+              - GRN1d: api/blocks/ConvNeXtV2/GRN1d.md
+              - GRN2d: api/blocks/ConvNeXtV2/GRN2d.md
+              - GRN3d: api/blocks/ConvNeXtV2/GRN3d.md
+          - RepMoDE:
+              - api/blocks/RepMoDE/index.md
+              - MoDE: api/blocks/RepMoDE/MoDE.md
+              - MoDEConv1d: api/blocks/RepMoDE/MoDEConv1d.md
+              - MoDEConv2d: api/blocks/RepMoDE/MoDEConv2d.md
+              - MoDEConv3d: api/blocks/RepMoDE/MoDEConv3d.md
+              - MoDEDecoderBlock1d: api/blocks/RepMoDE/MoDEDecoderBlock1d.md
+              - MoDEDecoderBlock3d: api/blocks/RepMoDE/MoDEDecoderBlock3d.md
+              - MoDEEncoderBlock1d: api/blocks/RepMoDE/MoDEEncoderBlock1d.md
+              - MoDEEncoderBlock3d: api/blocks/RepMoDE/MoDEEncoderBlock3d.md
+              - MoDESubNet2Conv1d: api/blocks/RepMoDE/MoDESubNet2Conv1d.md
+              - MoDESubNet2Conv3d: api/blocks/RepMoDE/MoDESubNet2Conv3d.md
+          - RRDB:
+              - api/blocks/RRDB/index.md
+              - RRDB2d: api/blocks/RRDB/RRDB2d.md
+              - RRDB3d: api/blocks/RRDB/RRDB3d.md
+              - ResidualDenseBlock_5C_2d: api/blocks/RRDB/ResidualDenseBlock_5C_2d.md
+              - ResidualDenseBlock_5C_3d: api/blocks/RRDB/ResidualDenseBlock_5C_3d.md
+          - SEB:
+              - api/blocks/SEB/index.md
+              - SEBlock: api/blocks/SEB/SEBlock.md
+          - ViT:
+              - api/blocks/ViT/index.md
+              - PositionEmbeddingSine: api/blocks/ViT/PositionEmbeddingSine.md
+      - datasets:
+          - api/datasets/index.md
+          - CustomDataset: api/datasets/CustomDataset.md
+          - make_dl: api/datasets/make_dl.md
+          - CutMix:
+              - api/datasets/CutMix/index.md
+              - cutmix: api/datasets/CutMix/cutmix.md
+          - RandomLocalRotation:
+              - api/datasets/RandomLocalRotation/index.md
+              - random_local_rotation_2d: api/datasets/RandomLocalRotation/random_local_rotation_2d.md
+              - random_local_rotation_3d: api/datasets/RandomLocalRotation/random_local_rotation_3d.md
+      - normalizations:
+          - api/normalizations/index.md
+          - LayerNorm2d: api/normalizations/LayerNorm2d.md
+      - utils:
+          - api/utils/index.md
+          - print_list: api/utils/print_list.md
+          - eta: api/utils/eta.md
+          - format_time: api/utils/format_time.md
+          - count_params: api/utils/count_params.md
+          - format_metrics: api/utils/format_metrics.md
+          - epoch_results: api/utils/epoch_results.md
+          - finish_epoch: api/utils/finish_epoch.md
+      # END generated API nav
 
 theme:
   name: material
@@ -30,6 +84,7 @@ theme:
     - navigation.tabs.sticky
     - navigation.sections
     - navigation.indexes
+    - navigation.path
     - navigation.top
     - navigation.footer
     - toc.follow
@@ -37,20 +92,21 @@ theme:
     - search.highlight
     - content.code.copy
     - content.code.select
+    - content.tooltips
     - content.action.edit
     - content.action.view
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: deep orange
-      accent: deep orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: deep orange
-      accent: deep orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -101,12 +157,33 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
+          # links types in signatures to the Python and PyTorch docs
+          inventories:
+            - https://docs.python.org/3/objects.inv
+            - https://docs.pytorch.org/docs/stable/objects.inv
           options:
-            show_source: true
+            # one object per page, like the PyTorch docs (pages written by
+            # scripts/gen_api_docs.py): full path heading, then the constructor signature
+            heading_level: 2
             show_root_heading: true
-            show_signature_annotations: true
+            show_root_full_path: true
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
             separate_signature: true
+            show_signature_annotations: true
+            signature_crossrefs: true
+            line_length: 88
+            # the class signature and parameters come from __init__
+            merge_init_into_class: true
+            # one signature per function, the overload stubs only narrow the return type
+            show_overloads: false
+            filters: ["!^_"]
+            members_order: source
+            show_bases: true
+            show_source: true
+            show_if_no_docstring: false
             docstring_style: google
+            docstring_section_style: list
             # "Returns:" items are "type: description", not "name: description"
             docstring_options:
               returns_named_value: false

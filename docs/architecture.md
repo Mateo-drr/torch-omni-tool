@@ -21,6 +21,9 @@ torch_omni_tool/
 `config.py`, `model.py`, `loops.py` and `training.py` hold a sample training setup, run it with
 `python -m torch_omni_tool.training`.
 
+The [API reference](api/index.md) follows the same tree: every folder has an overview page
+with its README, and every exported class or function a page of its own.
+
 ## Conventions
 
 - **Imports mirror the tree.** Every name is exported (with `__all__`) by the folder that

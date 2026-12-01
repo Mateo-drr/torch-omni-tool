@@ -11,6 +11,12 @@ from torch import nn
 class Snake(nn.Module):
     """
     Sine based periodic activation function
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.activations import Snake
+        >>> act = Snake(64)
+        >>> act(torch.randn(2, 64, 56, 56)).shape
+        torch.Size([2, 64, 56, 56])
     """
 
     def __init__(

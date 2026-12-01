@@ -22,6 +22,14 @@ def cutmix(
         mask_size (int): Size of the cubic patch that gets swapped
     Returns:
         tuple[torch.Tensor, torch.Tensor]: Chunks and label masks with the patch swapped
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.datasets.CutMix import cutmix
+        >>> chunks = torch.rand(4, 1, 64, 64, 64)
+        >>> labels = torch.randint(0, 5, (4, 64, 64))
+        >>> chunks, labels = cutmix(chunks, labels, mask_size=32)
+        >>> chunks.shape, labels.shape
+        (torch.Size([4, 1, 64, 64, 64]), torch.Size([4, 64, 64]))
     """
     idx1 = random.randint(0, chunks.shape[0] - 2)
     idx2 = idx1 + 1

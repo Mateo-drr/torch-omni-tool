@@ -15,13 +15,23 @@ from torch_omni_tool.normalizations.layer_norm_2d import LayerNorm2d
 
 class ConvNeXtBlock(nn.Module):
     """
-    ConvNeXt block, there are two equivalent implementations:
+    ConvNeXt block: depthwise 7x7 convolution and inverted bottleneck MLP with a residual
+    It has two equivalent implementations,
     (1) DwConv -> LayerNorm2d (channels_first) -> 1x1 Conv -> GELU -> 1x1 Conv; all in (N, C, H, W)
     (2) DwConv -> Permute to (N, H, W, C); LayerNorm2d (channels_last) -> Linear -> GELU -> Linear;
-    Permute back
+    permute back
     This block uses (2) as it is slightly faster in PyTorch
     Version 2 (ConvNeXt V2) adds GRN after the GELU and drops LayerScale, version 1 is the
     original ConvNeXt block with LayerScale and no GRN
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.ConvNeXtV2 import ConvNeXtBlock
+        >>> block = ConvNeXtBlock(64)
+        >>> block(torch.randn(2, 64, 56, 56)).shape
+        torch.Size([2, 64, 56, 56])
+        >>> block_v1 = ConvNeXtBlock(64, version=1)
+        >>> block_v1.grn is None
+        True
     """
 
     def __init__(

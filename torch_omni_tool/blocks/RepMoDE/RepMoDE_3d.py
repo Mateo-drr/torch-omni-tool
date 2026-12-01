@@ -30,6 +30,15 @@ def one_hot_task_embedding(self: Any, task_id: torch.Tensor) -> torch.Tensor:
 class MoDEEncoderBlock3d(torch.nn.Module):
     """
     Encoder block that increases the channels and halves the spatial dims
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDEEncoderBlock3d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> encoder = MoDEEncoderBlock3d(8, 16, num_tasks=3)
+        >>> down, skip = encoder(torch.randn(2, 8, 16, 16, 16), t)
+        >>> down.shape, skip.shape
+        (torch.Size([2, 16, 8, 8, 8]), torch.Size([2, 16, 16, 16, 16]))
     """
 
     def __init__(
@@ -89,6 +98,14 @@ class MoDEEncoderBlock3d(torch.nn.Module):
 class MoDEDecoderBlock3d(torch.nn.Module):
     """
     Decoder block that halves the channels and doubles the spatial dims
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDEDecoderBlock3d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> decoder = MoDEDecoderBlock3d(16, 8, num_tasks=3)
+        >>> decoder(torch.randn(2, 16, 8, 8, 8), torch.randn(2, 8, 16, 16, 16), t).shape
+        torch.Size([2, 8, 16, 16, 16])
     """
 
     def __init__(
@@ -149,6 +166,14 @@ class MoDEDecoderBlock3d(torch.nn.Module):
 class MoDESubNet2Conv3d(torch.nn.Module):
     """
     Two stacked MoDE convolutions that keep the spatial dims
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDESubNet2Conv3d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> subnet = MoDESubNet2Conv3d(8, 16, num_tasks=3)
+        >>> subnet(torch.randn(2, 8, 16, 16, 16), t).shape
+        torch.Size([2, 16, 16, 16, 16])
     """
 
     def __init__(
@@ -210,6 +235,14 @@ class MoDESubNet2Conv3d(torch.nn.Module):
 class MoDEConv3d(torch.nn.Module):
     """
     Mixture of Diverse Experts convolution for 3d data
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDEConv3d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> conv = MoDEConv3d(8, 16, num_tasks=3)
+        >>> conv(torch.randn(2, 8, 16, 16, 16), t).shape
+        torch.Size([2, 16, 16, 16, 16])
     """
 
     def __init__(

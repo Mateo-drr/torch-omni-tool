@@ -13,6 +13,13 @@ class PositionEmbeddingSine(nn.Module):
     """
     Sine/Cosine positional encoding for 2D images.
     Works directly with tensors of shape [B, C, H, W].
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.ViT import PositionEmbeddingSine
+        >>> pos = PositionEmbeddingSine()
+        >>> x = torch.randn(2, 64, 16, 16)
+        >>> (x + pos(x)).shape
+        torch.Size([2, 64, 16, 16])
     """
 
     def __init__(

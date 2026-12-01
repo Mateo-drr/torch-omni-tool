@@ -30,6 +30,15 @@ def one_hot_task_embedding(self: Any, task_id: torch.Tensor) -> torch.Tensor:
 class MoDEEncoderBlock1d(torch.nn.Module):
     """
     Encoder block that increases the channels and halves the sequence length
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDEEncoderBlock1d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> encoder = MoDEEncoderBlock1d(16, 32, num_tasks=3)
+        >>> down, skip = encoder(torch.randn(2, 16, 64), t)
+        >>> down.shape, skip.shape
+        (torch.Size([2, 32, 32]), torch.Size([2, 32, 64]))
     """
 
     def __init__(
@@ -89,6 +98,14 @@ class MoDEEncoderBlock1d(torch.nn.Module):
 class MoDEDecoderBlock1d(torch.nn.Module):
     """
     Decoder block that halves the channels and doubles the sequence length
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDEDecoderBlock1d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> decoder = MoDEDecoderBlock1d(32, 16, num_tasks=3)
+        >>> decoder(torch.randn(2, 32, 32), torch.randn(2, 16, 64), t).shape
+        torch.Size([2, 16, 64])
     """
 
     def __init__(
@@ -149,6 +166,14 @@ class MoDEDecoderBlock1d(torch.nn.Module):
 class MoDESubNet2Conv1d(torch.nn.Module):
     """
     Two stacked MoDE convolutions that keep the sequence length
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDESubNet2Conv1d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> subnet = MoDESubNet2Conv1d(16, 32, num_tasks=3)
+        >>> subnet(torch.randn(2, 16, 64), t).shape
+        torch.Size([2, 32, 64])
     """
 
     def __init__(
@@ -209,6 +234,17 @@ class MoDESubNet2Conv1d(torch.nn.Module):
 class MoDEConv1d(torch.nn.Module):
     """
     Mixture of Diverse Experts convolution for 1d data, optionally causal
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDEConv1d
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> conv = MoDEConv1d(16, 32, num_tasks=3)
+        >>> conv(torch.randn(2, 16, 100), t).shape
+        torch.Size([2, 32, 100])
+        >>> causal = MoDEConv1d(16, 32, num_tasks=3, causal=True)
+        >>> causal(torch.randn(2, 100, 16), t).shape
+        torch.Size([2, 100, 32])
     """
 
     def __init__(

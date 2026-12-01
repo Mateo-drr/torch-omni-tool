@@ -1,20 +1,751 @@
-/* Softer, more modern surfaces */
-.md-typeset pre > code {
-  border-radius: 0.25rem;
+/*
+ * Material You (Material Design 3) look for the Zensical theme: tonal surfaces generated from
+ * an orange seed, large rounded shapes, pill navigation, frosted glass bars and API pages laid
+ * out like the PyTorch docs. Palette is set to "custom" in mkdocs.yml, the colors live here.
+ */
+
+/* ---------- color tokens (M3 tonal palette, seed #e8590c) ---------- */
+
+:root,
+[data-md-color-scheme="default"] {
+  --m3-primary: #a33f12;
+  --m3-on-primary: #ffffff;
+  --m3-primary-container: #ffdbcf;
+  --m3-on-primary-container: #380d00;
+  --m3-secondary-container: #ffdbcf;
+  --m3-on-secondary-container: #2c160d;
+  --m3-tertiary-container: #f6e1a6;
+  --m3-on-tertiary-container: #231b00;
+  --m3-surface: #fff8f6;
+  --m3-surface-lowest: #ffffff;
+  --m3-surface-low: #fff1ec;
+  --m3-surface-container: #fceae4;
+  --m3-surface-high: #f6e4de;
+  --m3-surface-highest: #f1dfd9;
+  --m3-on-surface: #231a17;
+  --m3-on-surface-variant: #53433f;
+  --m3-outline: #85736e;
+  --m3-outline-variant: #d8c2bb;
+  --m3-glass: rgba(255, 248, 246, 0.72);
+  --m3-glass-strong: rgba(255, 248, 246, 0.86);
+  --m3-shadow: 0 1px 2px rgba(60, 30, 20, 0.12), 0 2px 6px 2px rgba(60, 30, 20, 0.06);
+  --m3-shadow-high: 0 4px 8px 3px rgba(60, 30, 20, 0.1), 0 1px 3px rgba(60, 30, 20, 0.16);
+  --m3-blob-a: rgba(255, 120, 60, 0.35);
+  --m3-blob-b: rgba(255, 196, 120, 0.4);
+
+  --md-primary-fg-color: var(--m3-primary);
+  --md-primary-fg-color--light: #c4572a;
+  --md-primary-fg-color--dark: #7f2d08;
+  --md-primary-bg-color: var(--m3-on-primary);
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+  --md-accent-fg-color: #c4572a;
+  --md-accent-fg-color--transparent: rgba(196, 87, 42, 0.1);
+  --md-accent-bg-color: var(--m3-on-primary);
+  --md-typeset-a-color: var(--m3-primary);
+  --md-default-bg-color: var(--m3-surface);
+  --md-code-bg-color: var(--m3-surface-container);
+  --md-footer-bg-color: var(--m3-surface-high);
+  --md-footer-bg-color--dark: var(--m3-surface-highest);
+  --md-footer-fg-color: var(--m3-on-surface);
+  --md-footer-fg-color--light: var(--m3-on-surface-variant);
+  --md-footer-fg-color--lighter: var(--m3-outline);
+}
+
+[data-md-color-scheme="slate"] {
+  --m3-primary: #ffb59b;
+  --m3-on-primary: #5c1a00;
+  --m3-primary-container: #812b04;
+  --m3-on-primary-container: #ffdbcf;
+  --m3-secondary-container: #5d4037;
+  --m3-on-secondary-container: #ffdbcf;
+  --m3-tertiary-container: #534619;
+  --m3-on-tertiary-container: #f6e1a6;
+  --m3-surface: #1a110f;
+  --m3-surface-lowest: #140c0a;
+  --m3-surface-low: #231917;
+  --m3-surface-container: #271d1b;
+  --m3-surface-high: #322825;
+  --m3-surface-highest: #3d3230;
+  --m3-on-surface: #f1dfd9;
+  --m3-on-surface-variant: #d8c2bb;
+  --m3-outline: #a08c86;
+  --m3-outline-variant: #53433f;
+  --m3-glass: rgba(26, 17, 15, 0.66);
+  --m3-glass-strong: rgba(35, 25, 23, 0.86);
+  --m3-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px 2px rgba(0, 0, 0, 0.2);
+  --m3-shadow-high: 0 4px 8px 3px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --m3-blob-a: rgba(255, 110, 50, 0.28);
+  --m3-blob-b: rgba(170, 70, 160, 0.22);
+
+  --md-primary-fg-color: var(--m3-primary);
+  --md-primary-fg-color--light: #ffdbcf;
+  --md-primary-fg-color--dark: #ff8a5c;
+  --md-primary-bg-color: var(--m3-on-primary);
+  --md-primary-bg-color--light: rgba(92, 26, 0, 0.7);
+  --md-accent-fg-color: #ffdbcf;
+  --md-accent-fg-color--transparent: rgba(255, 181, 155, 0.12);
+  --md-accent-bg-color: var(--m3-on-primary);
+  --md-typeset-a-color: var(--m3-primary);
+  --md-default-fg-color: rgba(241, 223, 217, 0.9);
+  --md-default-fg-color--light: rgba(241, 223, 217, 0.64);
+  --md-default-fg-color--lighter: rgba(241, 223, 217, 0.36);
+  --md-default-fg-color--lightest: rgba(241, 223, 217, 0.12);
+  --md-default-bg-color: var(--m3-surface);
+  --md-code-bg-color: var(--m3-surface-container);
+  --md-code-fg-color: #f1dfd9;
+  --md-footer-bg-color: var(--m3-surface-low);
+  --md-footer-bg-color--dark: var(--m3-surface-lowest);
+  --md-footer-fg-color: var(--m3-on-surface);
+  --md-footer-fg-color--light: var(--m3-on-surface-variant);
+  --md-footer-fg-color--lighter: var(--m3-outline);
+}
+
+:root {
+  --m3-radius-xs: 0.4rem;
+  --m3-radius-s: 0.6rem;
+  --m3-radius-m: 0.8rem;
+  --m3-radius-l: 1.2rem;
+  --m3-radius-xl: 1.6rem;
+  --m3-radius-full: 999px;
+  --m3-ease: cubic-bezier(0.2, 0, 0, 1);
+  --m3-blur: blur(20px) saturate(170%);
+}
+
+body {
+  background-color: var(--m3-surface);
+}
+
+/* soft color blobs behind the frosted bars, so the blur has something to show */
+.md-container {
+  background:
+    radial-gradient(48rem 26rem at 8% -6rem, var(--m3-blob-a), transparent 70%),
+    radial-gradient(40rem 24rem at 92% -4rem, var(--m3-blob-b), transparent 70%),
+    var(--m3-surface);
+  background-repeat: no-repeat;
+}
+
+::selection {
+  background-color: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+}
+
+/* ---------- frosted header and tabs ---------- */
+
+.md-header {
+  background-color: var(--m3-glass);
+  -webkit-backdrop-filter: var(--m3-blur);
+  backdrop-filter: var(--m3-blur);
+  color: var(--m3-on-surface);
+  box-shadow: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--m3-outline-variant) 55%, transparent);
+}
+
+.md-header__title {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.md-header__button.md-logo {
+  color: var(--m3-primary);
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.5rem;
+}
+
+.md-tabs {
+  background-color: transparent;
+  color: var(--m3-on-surface-variant);
+}
+
+.md-tabs__list {
+  display: flex;
+  gap: 0.25rem;
+  padding-block: 0.3rem;
+}
+
+.md-tabs__item {
+  height: auto;
+  padding: 0;
+}
+
+.md-tabs__link {
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--m3-radius-full);
+  font-weight: 500;
+  opacity: 1;
+  color: var(--m3-on-surface-variant);
+  transition:
+    background-color 0.2s var(--m3-ease),
+    color 0.2s var(--m3-ease);
+}
+
+.md-tabs__link:hover {
+  background-color: color-mix(in srgb, var(--m3-on-surface) 8%, transparent);
+  color: var(--m3-on-surface);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  background-color: var(--m3-secondary-container);
+  color: var(--m3-on-secondary-container);
+}
+
+/* the theme draws an underline under the active tab, the pill replaces it */
+.md-tabs,
+.md-header--lifted .md-tabs {
+  box-shadow: none;
+}
+
+.md-tabs__item--active,
+.md-tabs[hidden] .md-tabs__item--active {
+  border-bottom: none;
+}
+
+/* search: a pill shaped search bar, frosted dialog */
+.md-search__button {
+  border-radius: var(--m3-radius-full);
+  background-color: color-mix(in srgb, var(--m3-surface-highest) 80%, transparent);
+  color: var(--m3-on-surface-variant);
+}
+
+.md-search__button:hover {
+  background-color: var(--m3-surface-highest);
+}
+
+.md-search__form,
+.md-search__input {
+  border-radius: var(--m3-radius-full);
+}
+
+.md-search__output,
+.md-search__scrollwrap,
+.md-search .md-dialog,
+.md-search__inner {
+  border-radius: var(--m3-radius-xl);
+}
+
+.md-search__inner {
+  background-color: var(--m3-glass-strong);
+  -webkit-backdrop-filter: var(--m3-blur);
+  backdrop-filter: var(--m3-blur);
+  box-shadow: var(--m3-shadow-high);
+  overflow: hidden;
+}
+
+/* ---------- navigation drawer ---------- */
+
+.md-nav__link {
+  border-radius: var(--m3-radius-full);
+  padding: 0.3rem 0.75rem;
+  margin-block: 0.08rem;
+  transition:
+    background-color 0.2s var(--m3-ease),
+    color 0.2s var(--m3-ease);
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus-visible {
+  background-color: color-mix(in srgb, var(--m3-on-surface) 7%, transparent);
+  color: var(--m3-on-surface);
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active,
+.md-nav__link--active:hover {
+  background-color: var(--m3-secondary-container);
+  color: var(--m3-on-secondary-container);
+  font-weight: 600;
+}
+
+/* table of contents: frosted sticky title, pill for the current heading */
+.md-nav--secondary .md-nav__title {
+  background-color: var(--m3-glass);
+  -webkit-backdrop-filter: var(--m3-blur);
+  backdrop-filter: var(--m3-blur);
+  border-radius: var(--m3-radius-full);
+}
+
+.md-nav--secondary .md-nav__link {
+  padding-block: 0.2rem;
+}
+
+.md-nav--secondary .md-nav__link--active {
+  background-color: color-mix(in srgb, var(--m3-primary) 12%, transparent);
+  color: var(--m3-primary);
+}
+
+.md-sidebar__scrollwrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--m3-outline-variant) transparent;
+}
+
+/* mobile drawer: frosted sheet with large corners */
+@media screen and (max-width: 76.2344em) {
+  .md-sidebar--primary {
+    background-color: var(--m3-glass-strong);
+    -webkit-backdrop-filter: var(--m3-blur);
+    backdrop-filter: var(--m3-blur);
+    border-radius: 0 var(--m3-radius-xl) var(--m3-radius-xl) 0;
+  }
+}
+
+/* breadcrumbs (navigation.path) as small chips */
+.md-path__link {
+  border-radius: var(--m3-radius-full);
+  padding: 0.05rem 0.45rem;
+}
+
+.md-path__link:hover {
+  background-color: color-mix(in srgb, var(--m3-on-surface) 8%, transparent);
+}
+
+/* ---------- content ---------- */
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--m3-on-surface);
+}
+
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* the hero of the home page replaces the page actions */
+.md-content__inner:has(.omni-hero) > .md-content__button {
+  display: none;
+}
+
+/* page action buttons (edit, view source) as tonal icon buttons */
+.md-content__button {
+  border-radius: var(--m3-radius-full);
+  background-color: var(--m3-surface-high);
+  padding: 0.35rem;
+  margin-left: 0.3rem;
+  transition: background-color 0.2s var(--m3-ease);
+}
+
+.md-content__button:hover {
+  background-color: var(--m3-secondary-container);
+}
+
+/* code */
+.md-typeset pre > code,
+.md-typeset .highlight pre {
+  border-radius: var(--m3-radius-l);
+}
+
+.md-typeset pre {
+  border-radius: var(--m3-radius-l);
+}
+
+.md-typeset .highlight,
+.md-typeset .highlighttable {
+  border-radius: var(--m3-radius-l);
+  overflow: hidden;
+}
+
+.md-typeset :not(pre) > code {
+  border-radius: var(--m3-radius-xs);
+  padding-inline: 0.35em;
+}
+
+.md-clipboard {
+  border-radius: var(--m3-radius-full);
+}
+
+/* tables as rounded outlined cards */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--m3-outline-variant);
+  border-radius: var(--m3-radius-l);
+  overflow: hidden;
+  box-shadow: none;
+  background-color: var(--m3-surface-lowest);
+  font-size: 0.72rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  background-color: var(--m3-surface-low);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--m3-surface-container);
+  color: var(--m3-on-surface);
+  font-weight: 650;
+}
+
+.md-typeset table:not([class]) td,
+.md-typeset table:not([class]) th {
+  border-top-color: var(--m3-outline-variant);
+}
+
+.md-typeset table:not([class]) tr:hover {
+  background-color: color-mix(in srgb, var(--m3-primary) 5%, transparent);
+  box-shadow: none;
+}
+
+/* names in summary tables stay on one line */
+.md-typeset table:not([class]) td:first-child code {
+  white-space: nowrap;
+}
+
+/* admonitions as tonal cards */
+.md-typeset .admonition,
+.md-typeset details {
+  border: none;
+  border-radius: var(--m3-radius-l);
+  background-color: var(--m3-surface-container);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  border-radius: var(--m3-radius-l) var(--m3-radius-l) 0 0;
+}
+
+.md-typeset details:not([open]) > summary {
+  border-radius: var(--m3-radius-l);
+}
+
+/* buttons: M3 filled and outlined pills */
+.md-typeset .md-button {
+  border-radius: var(--m3-radius-full);
+  border: 1px solid var(--m3-outline);
+  color: var(--m3-primary);
+  padding: 0.55em 1.4em;
+  font-weight: 600;
+  transition:
+    background-color 0.2s var(--m3-ease),
+    box-shadow 0.2s var(--m3-ease),
+    transform 0.2s var(--m3-ease);
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  background-color: color-mix(in srgb, var(--m3-primary) 10%, transparent);
+  border-color: var(--m3-outline);
+  color: var(--m3-primary);
+}
+
+.md-typeset .md-button--primary {
+  background-color: var(--m3-primary);
+  border-color: var(--m3-primary);
+  color: var(--m3-on-primary);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background-color: var(--m3-primary);
+  border-color: var(--m3-primary);
+  color: var(--m3-on-primary);
+  box-shadow: var(--m3-shadow);
+  transform: translateY(-1px);
+}
+
+/* cards */
+.md-typeset .grid.cards {
+  margin-top: 1.2rem;
+  gap: 0.8rem;
 }
 
 .md-typeset .grid.cards > ul > li,
-.md-typeset .grid.cards > ol > li {
-  border-radius: 0.35rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.md-typeset .grid.cards > ol > li,
+.md-typeset .grid > .card {
+  border: none;
+  border-radius: var(--m3-radius-xl);
+  background-color: var(--m3-surface-low);
+  padding: 1rem 1.2rem;
+  transition:
+    transform 0.25s var(--m3-ease),
+    box-shadow 0.25s var(--m3-ease),
+    background-color 0.25s var(--m3-ease);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li {
+  background-color: var(--m3-surface-container);
 }
 
 .md-typeset .grid.cards > ul > li:hover,
 .md-typeset .grid.cards > ol > li:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  box-shadow: var(--m3-shadow-high);
+  background-color: var(--m3-surface-high);
 }
 
-.md-typeset .grid.cards {
-  margin-top: 1.5rem;
+.md-typeset .grid.cards > ul > li > hr {
+  border-color: var(--m3-outline-variant);
+  margin-block: 0.6rem;
+}
+
+.md-typeset .grid.cards .lg {
+  color: var(--m3-primary);
+  background-color: var(--m3-primary-container);
+  border-radius: var(--m3-radius-m);
+  padding: 0.3rem;
+  box-sizing: content-box;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.3rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards .lg {
+  color: var(--m3-on-primary-container);
+}
+
+/* back to top: frosted extended FAB */
+.md-top {
+  border-radius: var(--m3-radius-l);
+  background-color: var(--m3-glass-strong);
+  -webkit-backdrop-filter: var(--m3-blur);
+  backdrop-filter: var(--m3-blur);
+  color: var(--m3-on-surface);
+  box-shadow: var(--m3-shadow-high);
+}
+
+.md-top:hover {
+  background-color: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+}
+
+/* footer */
+.md-footer {
+  border-radius: var(--m3-radius-xl) var(--m3-radius-xl) 0 0;
+}
+
+.md-footer__link:hover {
+  opacity: 1;
+  color: var(--m3-primary);
+}
+
+.md-footer-meta {
+  background-color: transparent;
+}
+
+/* ---------- home page hero ---------- */
+
+/* no position: relative here, the theme reads the offsetTop of the h1 to decide when the header
+   shows the page title instead of the site name, and a positioned hero would make it relative */
+.md-typeset .omni-hero {
+  display: grid;
+  gap: 1.2rem;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  margin: 0.5rem 0 1.5rem;
+  padding: 2.2rem 2rem;
+  border-radius: 2rem;
+  background:
+    radial-gradient(28rem 16rem at 0% 0%, var(--m3-blob-a), transparent 70%),
+    radial-gradient(24rem 16rem at 100% 100%, var(--m3-blob-b), transparent 70%),
+    var(--m3-surface-container);
+  overflow: hidden;
+}
+
+.md-typeset .omni-hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.md-typeset .omni-hero p {
+  color: var(--m3-on-surface-variant);
+  font-size: 0.85rem;
+}
+
+.md-typeset .omni-hero .md-button {
+  margin: 0.4rem 0.4rem 0 0;
+}
+
+.md-typeset .omni-hero .highlight {
+  background-color: var(--m3-glass);
+  -webkit-backdrop-filter: var(--m3-blur);
+  backdrop-filter: var(--m3-blur);
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 60%, transparent);
+  box-shadow: var(--m3-shadow);
+}
+
+.md-typeset .omni-hero .highlight pre,
+.md-typeset .omni-hero .highlight code {
+  background-color: transparent;
+}
+
+@media screen and (max-width: 44.9844em) {
+  .md-typeset .omni-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.4rem 1.2rem;
+    border-radius: var(--m3-radius-xl);
+  }
+
+  .md-typeset .omni-hero h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ---------- API pages, PyTorch style ---------- */
+
+/* import path under the title of a package page */
+.md-typeset code.omni-path {
+  background-color: var(--m3-secondary-container);
+  color: var(--m3-on-secondary-container);
+  border-radius: var(--m3-radius-full);
+  padding: 0.25em 0.8em;
+  font-size: 0.75rem;
+}
+
+/* package and source links under the title of an object page, as assist chips */
+.md-typeset a.omni-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0 0.3rem 0.3rem 0;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--m3-outline-variant);
+  border-radius: var(--m3-radius-s);
+  color: var(--m3-on-surface-variant);
+  font-size: 0.68rem;
+  transition: background-color 0.2s var(--m3-ease);
+}
+
+.md-typeset a.omni-source:hover {
+  background-color: color-mix(in srgb, var(--m3-on-surface) 8%, transparent);
+  color: var(--m3-on-surface);
+}
+
+.md-typeset a.omni-source code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* the documented object: a tonal card holding the full path heading and the signature */
+.md-typeset .doc-object {
+  margin-bottom: 1rem;
+}
+
+.md-typeset h2.doc-heading {
+  margin: 1.2rem 0 0;
+  padding: 0.9rem 1.1rem 0.4rem;
+  border-radius: var(--m3-radius-l) var(--m3-radius-l) 0 0;
+  background-color: var(--m3-surface-container);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.md-typeset h2.doc-heading + .doc-signature,
+.md-typeset h2.doc-heading ~ .doc-signature:first-of-type {
+  margin-top: 0;
+}
+
+.md-typeset h2.doc-heading + .doc-signature .highlight,
+.md-typeset h2.doc-heading + .doc-signature pre,
+.md-typeset h2.doc-heading + .doc-signature code {
+  border-radius: 0 0 var(--m3-radius-l) var(--m3-radius-l);
+}
+
+.md-typeset h2.doc-heading + .doc-signature {
+  border-radius: 0 0 var(--m3-radius-l) var(--m3-radius-l);
+  overflow: hidden;
+}
+
+.md-typeset h2.doc-heading + .doc-signature pre > code {
+  background-color: var(--m3-surface-container);
+}
+
+/* members (forward, methods) as lighter cards */
+.md-typeset h3.doc-heading {
+  margin-top: 1.6rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--m3-radius-m);
+  background-color: var(--m3-surface-low);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h3.doc-heading {
+  background-color: var(--m3-surface-high);
+}
+
+.md-typeset .doc-heading code {
+  background: none;
+  font-weight: 600;
+}
+
+/* "class", "method", "function" labels as small chips */
+.md-typeset .doc-symbol {
+  border-radius: var(--m3-radius-xs);
+  padding: 0.1em 0.45em;
+}
+
+.md-typeset .doc-symbol-class {
+  background-color: var(--m3-tertiary-container);
+  color: var(--m3-on-tertiary-container);
+}
+
+.md-typeset .doc-symbol-function,
+.md-typeset .doc-symbol-method {
+  background-color: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+}
+
+.md-typeset .doc-labels .doc-label code,
+.md-typeset .doc-label {
+  border-radius: var(--m3-radius-full);
+}
+
+.md-typeset .doc-contents {
+  padding-left: 0.2rem;
+}
+
+/* "Parameters:", "Returns:" titles like the PyTorch field lists */
+.md-typeset .doc-section-title {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--m3-on-surface);
+}
+
+.md-typeset .doc-section-title + ul {
+  margin-top: 0.3rem;
+  padding: 0.4rem 0.9rem 0.4rem 1.8rem;
+  border-radius: var(--m3-radius-m);
+  background-color: color-mix(in srgb, var(--m3-surface-container) 55%, transparent);
+}
+
+.md-typeset .doc-section-title + ul > li {
+  margin-block: 0.35rem;
+}
+
+/* "Source code in ..." block */
+.md-typeset .doc-contents details.quote,
+.md-typeset details.mkdocstrings-source {
+  background-color: var(--m3-surface-low);
+  border-radius: var(--m3-radius-l);
+}
+
+/* "Bases: Module" */
+.md-typeset .doc-class-bases {
+  color: var(--m3-on-surface-variant);
+}
+
+/* type annotations linked to the Python / PyTorch docs */
+.md-typeset .doc-signature a,
+.md-typeset .doc-contents a.autorefs-external {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+/* member names in the table of contents stay whole */
+.md-nav--secondary .md-nav__link code {
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.md-nav--secondary .md-nav__link .md-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

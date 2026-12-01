@@ -2,6 +2,7 @@
 
 .idea
 AGENTS.md
+CLAUDE.md
 **/__pycache__/
 
 # Docs build output (MkDocs / Zensical), deployed by .github/workflows/docs.yml

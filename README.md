@@ -12,6 +12,12 @@ Full documentation is available at [GitHub Pages](https://Mateo-drr.github.io/to
 ## Installation
 
 ```bash
+pip install torch-omni-tool  # latest release from PyPI
+```
+
+From a clone of the repository:
+
+```bash
 pip install -e ".[dev]"      # runtime + pytest / pylint / mypy / black / types-tqdm
 pip install -e ".[docs]"     # docs dependencies
 ```

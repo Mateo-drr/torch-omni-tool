@@ -16,6 +16,13 @@ import numpy as np
 class MoDE(nn.Module):
     """
     MoDEConv2d wrapper to simplify usage
+    Examples:
+        >>> import torch
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDE
+        >>> mode = MoDE(16, 32, num_tasks=3)
+        >>> out, task_id = mode(torch.randn(2, 16, 32, 32), torch.tensor([0, 2]))
+        >>> out.shape
+        torch.Size([2, 32, 32, 32])
     """
 
     def __init__(
@@ -130,6 +137,14 @@ class MoDE(nn.Module):
 class MoDEConv2d(torch.nn.Module):
     """
     Mixture of Diverse Experts for 2d
+    Examples:
+        >>> import torch
+        >>> import torch.nn.functional as F
+        >>> from torch_omni_tool.blocks.RepMoDE import MoDEConv2d
+        >>> conv = MoDEConv2d(16, 32, num_tasks=3)
+        >>> t = F.one_hot(torch.tensor([0, 2]), num_classes=3).float()
+        >>> conv(torch.randn(2, 16, 32, 32), t).shape
+        torch.Size([2, 32, 32, 32])
     """
 
     def __init__(

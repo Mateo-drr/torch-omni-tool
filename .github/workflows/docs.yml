@@ -1,18 +1,17 @@
 name: Deploy Docs to GitHub Pages
 
+# builds on every push and pull request so broken docs (stale API pages, dead links, strict
+# mode warnings) show up before merging, deploys only from main
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   build:
@@ -29,8 +28,12 @@ jobs:
           pip install --upgrade pip
           pip install -e ".[docs]"
 
+      - name: Check the generated API pages
+        run: python scripts/gen_api_docs.py --check
+
+      # strict: true in mkdocs.yml fails the build on warnings such as dead links
       - name: Build site
-        run: zensical build
+        run: zensical build --clean
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -39,6 +42,10 @@ jobs:
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     environment:
       name: github-pages
