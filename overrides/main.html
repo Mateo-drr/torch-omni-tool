@@ -1,0 +1,11 @@
+{#-
+  Theme overrides, see theme.custom_dir in mkdocs.yml.
+  The outdated banner is shown by the version selector on every version that is not the
+  default one (extra.version.default), i.e. on the dev docs.
+-#}
+{% extends "base.html" %}
+
+{% block outdated %}
+  You are reading the <strong>dev</strong> docs, built from the unreleased <code>dev</code> branch.
+  <a href="{{ '../' ~ base_url }}"><strong>Switch to the stable docs</strong></a>
+{% endblock %}

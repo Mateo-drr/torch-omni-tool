@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/gen_api_docs.py`; `tests/test_docs.py` fails when they are out of date. Types in
   signatures link to the Python and PyTorch docs. API page URLs changed, e.g.
   `api/torch_omni_tool.blocks/` is now `api/blocks/`.
+- Versioned docs with a version selector in the header: `stable/` is built from `main` (the
+  default, the site root redirects there) and `dev/` from `dev`, with a banner on the dev docs
+  pointing back to stable. A push to either branch rebuilds and deploys both
+  (`scripts/assemble_docs_versions.py` lays them out for GitHub Pages). Links from before the
+  versioned docs, including the old API page URLs, redirect to the stable docs.
 - `Examples:` sections on every public class and augmentation, run as doctests by
   `tests/test_docs.py`.
 - `CONTRIBUTING.md` with the code conventions, and `tests/test_conventions.py`, which enforces
@@ -85,8 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The docstring convention check skipped docstrings with `>>>` examples entirely; only the
   `Examples:` section is exempt now, so `Args:` / `Returns:` are still checked (regression test
   in `tests/test_conventions.py`).
-- The docs were only built when pushing to `main`; the workflow now builds them on `dev` and pull
-  requests too and deploys only from `main`.
+- The docs were only built when pushing to `main`; pull requests now build them too, so broken
+  docs fail before merging.
 - `random_local_rotation_2d` rotated the disk mask with nearest interpolation and the image
   bilinearly, so pixels on the edge of the disk were counted twice (up to ~1.7x) or dropped.
   The mask now goes through the same interpolation as the content it is blended with.

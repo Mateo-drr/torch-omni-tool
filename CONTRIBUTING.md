@@ -178,7 +178,8 @@ Writing tests:
 - [Semantic Versioning](https://semver.org/spec/v2.0.0.html): while the version is `0.x`, a
   breaking change (renamed argument, moved import path, changed default) bumps the minor
   version.
-- Pushing to `main` deploys the docs; publishing a GitHub Release publishes to PyPI.
+- Pushing to `main` or `dev` rebuilds and deploys both docs versions (`stable/` from `main`,
+  `dev/` from `dev`); publishing a GitHub Release publishes to PyPI.
 
 ## How the rules are enforced
 

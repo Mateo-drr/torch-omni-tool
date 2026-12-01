@@ -749,3 +749,73 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ---------- version selector and dev banner ---------- */
+
+/* the current version as a tonal chip next to the site name */
+.md-version__current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-inline: 0.6rem 0.4rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--m3-radius-full);
+  background-color: var(--m3-secondary-container);
+  color: var(--m3-on-secondary-container);
+  font-size: 0.65rem;
+  font-weight: 600;
+  top: 0;
+}
+
+.md-version__current::after {
+  background-color: currentcolor;
+}
+
+/* the list of versions as a frosted menu */
+.md-version__list {
+  margin-top: 0.4rem;
+  padding: 0.3rem;
+  border-radius: var(--m3-radius-l);
+  background-color: var(--m3-glass-strong);
+  -webkit-backdrop-filter: var(--m3-blur);
+  backdrop-filter: var(--m3-blur);
+  box-shadow: var(--m3-shadow-high);
+}
+
+.md-version__item {
+  line-height: 1.6rem;
+}
+
+.md-version__link {
+  display: block;
+  padding-inline: 0.8rem;
+  border-radius: var(--m3-radius-full);
+  transition: background-color 0.2s var(--m3-ease);
+}
+
+.md-version__link:hover,
+.md-version__link:focus {
+  background-color: color-mix(in srgb, var(--m3-on-surface) 8%, transparent);
+  color: var(--m3-on-surface);
+}
+
+/* banner on the dev docs, pointing to the stable ones */
+.md-banner--warning {
+  background-color: var(--m3-tertiary-container);
+  color: var(--m3-on-tertiary-container);
+}
+
+.md-banner--warning .md-banner__inner {
+  margin-block: 0.5rem;
+  font-size: 0.7rem;
+}
+
+.md-banner--warning a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.md-banner--warning code {
+  background-color: color-mix(in srgb, var(--m3-on-tertiary-container) 10%, transparent);
+}
