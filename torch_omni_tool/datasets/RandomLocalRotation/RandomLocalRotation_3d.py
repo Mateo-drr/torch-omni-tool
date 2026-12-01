@@ -5,20 +5,28 @@ Created on Sun Oct 04 21:15:35 2026
 """
 
 import random
-from typing import overload
+from typing import Literal, overload
 
-import numpy as np
 import torch
-import torchvision.transforms.functional as tf
+from torchvision.transforms import InterpolationMode
 
-from PIL import Image, ImageDraw
+from torch_omni_tool.datasets.RandomLocalRotation.RandomLocalRotation_2d import (
+    _label_interpolation,
+    _radius_bounds,
+    _rotate_region,
+    _sample_patches,
+    _validate_max_rotations,
+)
 
 
 @overload
 def random_local_rotation_3d(
     in_tensor: torch.Tensor,
     tlbl: None = None,
-    radius: int = 16,
+    min_radius: int = 16,
+    max_radius: int | Literal["image"] = "image",
+    center_rotation: bool = True,
+    max_rotations: int = 1,
     p: float = 0.5,
 ) -> torch.Tensor: ...
 
@@ -27,7 +35,10 @@ def random_local_rotation_3d(
 def random_local_rotation_3d(
     in_tensor: torch.Tensor,
     tlbl: torch.Tensor,
-    radius: int = 16,
+    min_radius: int = 16,
+    max_radius: int | Literal["image"] = "image",
+    center_rotation: bool = True,
+    max_rotations: int = 1,
     p: float = 0.5,
 ) -> tuple[torch.Tensor, torch.Tensor]: ...
 
@@ -35,81 +46,49 @@ def random_local_rotation_3d(
 def random_local_rotation_3d(
     in_tensor: torch.Tensor,
     tlbl: torch.Tensor | None = None,
-    radius: int = 16,
+    min_radius: int = 16,
+    max_radius: int | Literal["image"] = "image",
+    center_rotation: bool = True,
+    max_rotations: int = 1,
     p: float = 0.5,
 ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
     """
-    Rotate a random circular patch of the input, optionally together with its label
+    Rotate random circular patches of a chunk, the same circles for every slice, optionally
+    together with its label
     Reference: https://www.mdpi.com/2313-433X/9/2/46
     Args:
-        in_tensor (torch.Tensor): Input chunk with shape [b, 1, h, w]
-        tlbl (torch.Tensor | None): Optional label mask with shape [h, w]. When None only the input
-            chunk is augmented
-        radius (int): Radius of the circular area that gets rotated
+        in_tensor (torch.Tensor): Input chunk with shape [b, c, h, w]
+        tlbl (torch.Tensor | None): Optional label mask with shape [h, w], matching the spatial size
+            of the input. When None only the input chunk is augmented
+        min_radius (int): Smallest radius of the circular area that gets rotated
+        max_radius (int | Literal['image']): Largest radius of the circular area, "image" for the
+            largest circle that fits in the image. Drawing that radius rotates the centred
+            circle (RCR), smaller radii are placed anywhere they fit (RLR)
+        center_rotation (bool): Whether the centred circle (RCR) can be drawn. When False the
+            radius stays below the largest one that fits, so only local rotations (RLR) happen
+        max_rotations (int): Largest number of non overlapping circular areas rotated. The count
+            is drawn uniformly from [1, max_rotations] and each area gets its own radius,
+            position and angle. A disk that finds no free spot is skipped
         p (float): Probability of applying the augmentation
     Returns:
         torch.Tensor | tuple[torch.Tensor, torch.Tensor]: Rotated chunk when tlbl is None, otherwise
             the rotated chunk and rotated label mask
     """
+    _validate_max_rotations(max_rotations)
+    if in_tensor.ndim != 4:
+        raise ValueError(f"in_tensor must be 4D with shape [b, c, h, w], got {in_tensor.ndim}D")
+    h, w = in_tensor.shape[-2:]
+    if tlbl is not None and tlbl.shape != (h, w):
+        raise ValueError(
+            f"tlbl shape {tuple(tlbl.shape)} does not match the input, expected {(h, w)}"
+        )
+    low, high = _radius_bounds(h, w, min_radius, max_radius, center_rotation)
     if random.random() < p:
-        diameter = radius * 2
-        if tlbl is None:
-            x, y = in_tensor.shape[-2:]
-        else:
-            x, y = tlbl.shape
-        # get a random point to rotate
-        # this point is the top corner of the square area to be rotated
-        xcenter = random.randint(
-            0, (x - diameter)
-        )  # random.choice(idk)#np.random.randint(0,32)#random.randint(0,x-diameter)
-        ycenter = random.randint(
-            0, (y - diameter)
-        )  # random.choice(idk)#np.random.randint(0,32)#random.randint(0,y-diameter)
-        ang = random.randint(20, 340)
-
-        # Create the circle mask
-        lum_img = Image.new(
-            "L", [diameter, diameter], 0
-        )  # create a square image size [diameter,diameter]
-        draw = ImageDraw.Draw(lum_img)
-        draw.pieslice(
-            [(0, 0), (diameter - 1, diameter - 1)], 0, 360, fill=255
-        )  # draw the circle in the image
-        circmaks = torch.tensor(np.array(lum_img) / 255)
-        # get surroundings of the circle crop but with the rotated mask
-        invcircmask = (tf.rotate(circmaks.unsqueeze(0), ang) - 1) * -1
-
-        if tlbl is not None:
-            # ROTATE LABEL
-            # place the circle in the image
-            circCrop = tlbl[xcenter : xcenter + diameter, ycenter : ycenter + diameter] * circmaks
-            # rotate circular crop
-            circCrop = tf.rotate(circCrop.unsqueeze(0), ang)
-            # get surrounding crop
-            invCircCrop = (
-                tlbl[xcenter : xcenter + diameter, ycenter : ycenter + diameter] * invcircmask
-            )
-            # place the rotated circle back
-            tlbl[xcenter : xcenter + diameter, ycenter : ycenter + diameter] = (
-                circCrop + invCircCrop
-            )
-
-        # ROTATE CHUNK
-        # place the circle in the image
-        circCrop = (
-            in_tensor[:, :, xcenter : xcenter + diameter, ycenter : ycenter + diameter] * circmaks
-        )
-        # rotate circular crop
-        circCrop = tf.rotate(circCrop, ang)
-        # get surrounding crop
-        invCircCrop = (
-            in_tensor[:, :, xcenter : xcenter + diameter, ycenter : ycenter + diameter]
-            * invcircmask
-        )
-        # place the rotated circle back
-        in_tensor[:, :, xcenter : xcenter + diameter, ycenter : ycenter + diameter] = (
-            circCrop + invCircCrop
-        )
+        # one set of patches for the whole chunk and its label
+        for patch in _sample_patches(h, w, low, high, max_rotations):
+            if tlbl is not None:
+                _rotate_region(tlbl, patch, _label_interpolation(tlbl))
+            _rotate_region(in_tensor, patch, InterpolationMode.BILINEAR)
 
     if tlbl is None:
         return in_tensor

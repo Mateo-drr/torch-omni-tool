@@ -27,7 +27,7 @@ Requires Python >= 3.12.
 | `torch_omni_tool.normalizations` | `LayerNorm2d` for `[b, c, h, w]` and `[b, h, w, c]` |
 | `torch_omni_tool.datasets` | `Dataset` / `DataLoader` factory and augmentations (random local rotation, CutMix) |
 | `torch_omni_tool.utils` | Timing and metric formatting helpers |
-| [`tests/`](tests/README.md) | Pytest suite (GRN block and local rotation augmentations) |
+| [`tests/`](tests/README.md) | Pytest suite, one file per area (blocks, layers, augmentations, training, conventions) |
 
 Import paths mirror the folder tree: every name is exported (with `__all__`) by the folder that
 contains its file, and parent packages only expose their subfolders:
@@ -94,8 +94,8 @@ Code style, naming, constructor arguments and how to add a block are described i
   `InstanceNorm1d`.
 - `RepMoDE_1d.one_hot_task_embedding` and `RepMoDE_3d.one_hot_task_embedding` take `self` and
   cannot be called as plain functions.
-- `random_local_rotation_3d` works on `[b, 1, h, w]` slices only; `cutmix` needs a batch of at
-  least 2.
+- `random_local_rotation_3d` takes a `[b, c, h, w]` chunk and rotates in the last two dimensions
+  only (the same in-plane circles for every slice); `cutmix` needs a batch of at least 2.
 
 See the folder READMEs for block specific caveats.
 

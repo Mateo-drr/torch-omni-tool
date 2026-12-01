@@ -56,7 +56,7 @@ from torch_omni_tool.datasets.CutMix import cutmix
 from torch_omni_tool.datasets.RandomLocalRotation import random_local_rotation_2d
 
 images, labels = torch.rand(4, 3, 64, 64), torch.randint(0, 5, (4, 64, 64))
-images, labels = random_local_rotation_2d(images, labels, radius=16, p=0.5)
+images, labels = random_local_rotation_2d(images, labels, min_radius=16, p=0.5)
 ```
 
 ## Normalizations and Activations

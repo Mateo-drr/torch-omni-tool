@@ -47,5 +47,5 @@ torch_omni_tool/
   strict causality, the `InstanceNorm1d` of `conv_type="normal"` sees future steps.
 - `RepMoDE_1d.one_hot_task_embedding` and `RepMoDE_3d.one_hot_task_embedding` take `self` and
   cannot be called as plain functions; build the one-hot tensor with `F.one_hot`.
-- `random_local_rotation_3d` works on `[b, 1, h, w]` slices only, and `cutmix` needs a batch of
-  at least 2.
+- `random_local_rotation_3d` takes a `[b, c, h, w]` chunk and rotates in the last two dimensions
+  only (the same in-plane circles for every slice), and `cutmix` needs a batch of at least 2.

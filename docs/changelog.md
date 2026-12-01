@@ -49,10 +49,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `chan_last`) and validates the input rank and channel count. `gamma` / `beta` are now stored
   as `[C]`; checkpoints with the old `[1, C, 1, 1]` shape or the official ConvNeXt V2
   `[1, 1, 1, C]` shape are reshaped on load.
+- `random_local_rotation_2d` / `random_local_rotation_3d` take `min_radius` (default 16) and
+  `max_radius` (default `"image"`, the largest circle that fits) instead of a fixed `radius`,
+  and draw the radius uniformly from that range. Drawing the largest radius that fits centres
+  the circle (the paper's RCR), `center_rotation=False` turns that off. Pass
+  `min_radius=r, max_radius=r` for the old fixed radius `r`.
+- `random_local_rotation_2d` / `random_local_rotation_3d` take `max_rotations` (default 1):
+  between 1 and `max_rotations` non overlapping circles are rotated per sample.
+- Local rotation angles are drawn from `[0, 360)` degrees as in the paper, instead of
+  `[20, 340]`.
+- `random_local_rotation_3d` rotates the chunk bilinearly instead of with nearest
+  interpolation, and float labels bilinearly, like the 2D version. It now validates the radius
+  range, requires a 4D `[b, c, h, w]` input and checks that the label is `[h, w]` with the same
+  spatial size as the input.
+- `random_local_rotation_2d` checks that the label shape is `[b, h, w]` matching the input, and
+  both functions raise `ValueError` for a `max_radius` string other than `"image"`.
 - Documentation is built with Zensical (the successor to Material for MkDocs) from the
   existing `mkdocs.yml`, keeping the auto-generated mkdocstrings API reference.
 
 ### Fixed
+- `random_local_rotation_2d` rotated the disk mask with nearest interpolation and the image
+  bilinearly, so pixels on the edge of the disk were counted twice (up to ~1.7x) or dropped.
+  The mask now goes through the same interpolation as the content it is blended with.
+- `random_local_rotation_2d` / `random_local_rotation_3d` failed on GPU tensors because the disk
+  mask was always built on the CPU; it is now moved to the device of the data.
+- `random_local_rotation_2d` rotated in float32 whatever the input type, so float64 inputs lost
+  precision around the disk and integer labels above `2**24` (instance ids) were rewritten. The
+  rotation now runs in float64 for integer and float64 inputs, float32 otherwise.
 - With mixed precision, gradient clipping ran on gradients still multiplied by the loss scale;
   `train_loop` now unscales them first.
 - The training script built a learning rate scheduler but never stepped it.
